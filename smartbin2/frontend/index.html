@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartBin AI - Waste Management Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+  <div class="header-logo">
+    <div class="logo-icon"><i class="fas fa-trash-alt"></i></div>
+    <div class="logo-text">
+      <div class="logo-name">SmartBin AI</div>
+      <div class="logo-sub">AI-Powered Waste Management System</div>
+    </div>
+  </div>
+  <div class="header-search">
+    <i class="fas fa-search"></i>
+    <input type="text" placeholder="Search location, bin ID...">
+  </div>
+  <div class="header-right">
+    <div class="weather">
+      <div class="weather-icon">⛅</div>
+      <div class="weather-info">
+        <div class="weather-temp">28°C</div>
+        <div class="weather-loc">New Delhi</div>
+      </div>
+    </div>
+    <div class="header-icons">
+      <div class="icon-btn"><i class="fas fa-cog"></i></div>
+      <div class="icon-btn"><i class="fas fa-bell"></i><span class="badge">8</span></div>
+    </div>
+    <div class="admin-profile">
+      <div class="admin-avatar">A</div>
+      <div class="admin-info">
+        <div class="admin-name">Admin</div>
+        <div class="admin-role">Control Room</div>
+      </div>
+      <div class="admin-dot"></div>
+    </div>
+  </div>
+</header>
+
+<div class="sidebar-overlay" id="overlay"></div>
+
+<!-- SIDEBAR -->
+
+<!-- Sidebar -->
+<!-- <aside id="sidebar">
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">MAIN</div>
+    <a class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
+      <i class="fas fa-th-large"></i><span>Dashboard</span>
+      <div class="nav-indicator"></div>
+    </a>
+    <a class="nav-item" data-page="livebins" onclick="navigate('livebins')">
+      <i class="fas fa-trash-alt"></i><span>Live Bins</span>
+      <span class="nav-badge" id="overflow-badge">4</span>
+    </a>
+    <a class="nav-item" data-page="map" onclick="navigate('map')">
+      <i class="fas fa-map-marked-alt"></i><span>Map View</span>
+    </a>
+    <a class="nav-item" data-page="alerts" onclick="navigate('alerts')">
+      <i class="fas fa-exclamation-triangle"></i><span>Alerts</span>
+      <span class="nav-badge red" id="alert-badge">7</span>
+    </a>
+    <div class="nav-section-label">ANALYTICS</div>
+    <a class="nav-item" data-page="analytics" onclick="navigate('analytics')">
+      <i class="fas fa-chart-bar"></i><span>Analytics</span>
+    </a>
+    <a class="nav-item" data-page="reports" onclick="navigate('reports')">
+      <i class="fas fa-file-alt"></i><span>Reports</span>
+    </a>
+    <div class="nav-section-label">OPERATIONS</div>
+    <a class="nav-item" data-page="collection" onclick="navigate('collection')">
+      <i class="fas fa-truck"></i><span>Collection</span>
+    </a>
+    <a class="nav-item" data-page="hotspots" onclick="navigate('hotspots')">
+      <i class="fas fa-fire"></i><span>Hotspots</span>
+      <span class="nav-badge orange">2</span>
+    </a>
+    <a class="nav-item" data-page="citizens" onclick="navigate('citizens')">
+      <i class="fas fa-users"></i><span>Citizens</span>
+    </a>
+    <div class="nav-section-label">SYSTEM</div>
+    <a class="nav-item" data-page="settings" onclick="navigate('settings')">
+      <i class="fas fa-cog"></i><span>Settings</span>
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="system-health">
+      <span class="health-label"><i class="fas fa-server"></i> System</span>
+      <span class="health-val green">Optimal</span>
+    </div>
+  </div>
+</aside> -->
+
+<aside class="sidebar" id="sidebar">
+  <nav class="sidebar-nav">
+    <div class="nav-section-label" style="font-size:9px;color:var(--muted);padding:8px 12px 4px;font-weight:600;letter-spacing:1px;">MAIN</div>
+    <div class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')"><i class="fas fa-th-large"></i>Dashboard</div>
+    <div class="nav-item" data-page="livebins" onclick="navigate('livebins')"><i class="fas fa-trash"></i>Live Bins<span class="nav-badge">4</span></div>
+    <div class="nav-item" data-page="map" onclick="navigate('map')"><i class="fas fa-map"></i>Map View</div>
+    <div class="nav-item" data-page="alerts" onclick="navigate('alerts')"><i class="fas fa-bell"></i>Alerts<span class="nav-badge">8</span></div>
+    <div class="nav-section-label" style="font-size:9px;color:var(--muted);padding:8px 12px 4px;font-weight:600;letter-spacing:1px;">ANALYTICS</div>
+    <div class="nav-item" data-page="analytics" onclick="navigate('analytics')"><i class="fas fa-chart-bar"></i>Analytics</div>
+    <div class="nav-item" data-page="reports" onclick="navigate('reports')"><i class="fas fa-file-alt"></i>Reports</div>
+    <div class="nav-section-label" style="font-size:9px;color:var(--muted);padding:8px 12px 4px;font-weight:600;letter-spacing:1px;">OPERATIONS</div>
+    <div class="nav-item" data-page="collection" onclick="navigate('collection')"><i class="fas fa-truck"></i>Collection</div>
+    <div class="nav-item" data-page="hotspots" onclick="navigate('hotspots')"><i class="fas fa-fire"></i>Hotspots<span class="nav-badge" style="background:var(--orange);">2</span></div>
+    <div class="nav-item" data-page="citizens" onclick="navigate('citizens')"><i class="fas fa-users"></i>Citizens</div>
+    <div class="nav-section-label" style="font-size:9px;color:var(--muted);padding:8px 12px 4px;font-weight:600;letter-spacing:1px;">SYSTEM</div>
+    <div class="nav-item" data-page="settings" onclick="navigate('settings')"><i class="fas fa-cog"></i>Settings</div>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="system-status">
+      <div class="ss-title">System Status</div>
+      <div class="ss-status">All systems operational</div>
+    </div>
+    <div class="ai-engine">
+      <div class="ai-brain"><i class="fas fa-brain"></i></div>
+      <div class="ai-info">
+        <div class="ai-name">AI Engine</div>
+        <div class="ai-status">Online</div>
+      </div>
+    </div>
+    <div class="sidebar-copy">© 2025 SmartBin AI</div>
+  </div>
+</aside>
+
+<!-- MAIN LAYOUT -->
+<div class="layout">
+  <main class="main-content">
+
+   
+
+    <!-- MAP -->
+    <div class="card map-card fadeup d6">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="card-title">Live City Overview</span>
+          <span class="real-time-badge"><span class="real-time-dot"></span>Real-time</span>
+ <div class="metrics-row">
+      <div class="metric-card blue fadeup d1"><div class="metric-label">Total Bins</div><div class="metric-value" data-target="250">0</div></div>
+      <div class="metric-card green fadeup d2"><div class="metric-label">Normal</div><div class="metric-value" data-target="142">0</div></div>
+      <div class="metric-card orange fadeup d3"><div class="metric-label">High Fill</div><div class="metric-value" data-target="68">0</div></div>
+      <div class="metric-card red fadeup d4"><div class="metric-label">Overflow</div><div class="metric-value" data-target="23">0</div></div>
+      <div class="metric-card gray fadeup d5"><div class="metric-label">Out of Order</div><div class="metric-value" data-target="17">0</div></div>
+    </div>
+        </div>
+      </div>
+      <div class="map-container">
+        <svg class="map-svg" viewBox="0 0 880 310" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background -->
+          <defs>
+            <radialGradient id="mapGrad" cx="50%" cy="50%" r="70%">
+              <stop offset="0%" stop-color="#051525"/>
+              <stop offset="100%" stop-color="#020a12"/>
+            </radialGradient>
+            <filter id="glow"><feGaussianBlur stdDeviation="3" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="markerGlow"><feGaussianBlur stdDeviation="4" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <rect width="880" height="310" fill="url(#mapGrad)"/>
+          <!-- CITY LABELS -->
+
+<g opacity="0.9">
+
+  <!-- Main City -->
+  <text x="390" y="40"
+        fill="#ffffff"
+        font-size="24"
+        font-weight="700"
+        style="letter-spacing:1px;">
+        BHOPAL
+  </text>
+
+  <!-- Area Names -->
+
+  <text x="120" y="90"
+        fill="#8ea3c0"
+        font-size="11">
+        MP Nagar
+  </text>
+
+  <text x="260" y="150"
+        fill="#8ea3c0"
+        font-size="11">
+        Arera Colony
+  </text>
+
+  <text x="430" y="100"
+        fill="#8ea3c0"
+        font-size="11">
+        Shahpura
+  </text>
+
+  <text x="620" y="160"
+        fill="#8ea3c0"
+        font-size="11">
+        Kolar Road
+  </text>
+
+  <text x="520" y="240"
+        fill="#8ea3c0"
+        font-size="11">
+        BHEL
+  </text>
+
+  <text x="300" y="250"
+        fill="#8ea3c0"
+        font-size="11">
+        Habibganj
+  </text>
+
+  <text x="700" y="90"
+        fill="#8ea3c0"
+        font-size="11">
+        Lalghati
+  </text>
+
+  <text x="170" y="210"
+        fill="#8ea3c0"
+        font-size="11">
+        Kohefiza
+  </text>
+
+  <text x="390" y="190"
+        fill="#8ea3c0"
+        font-size="11">
+        TT Nagar
+  </text>
+
+  <text x="590" y="70"
+        fill="#8ea3c0"
+        font-size="11">
+        Gulmohar
+  </text>
+
+</g>
+          <!-- Grid -->
+          <g opacity="0.06" stroke="#00ff88" stroke-width="0.5">
+            <line x1="0" y1="31" x2="880" y2="31"/><line x1="0" y1="62" x2="880" y2="62"/>
+            <line x1="0" y1="93" x2="880" y2="93"/><line x1="0" y1="124" x2="880" y2="124"/>
+            <line x1="0" y1="155" x2="880" y2="155"/><line x1="0" y1="186" x2="880" y2="186"/>
+            <line x1="0" y1="217" x2="880" y2="217"/><line x1="0" y1="248" x2="880" y2="248"/>
+            <line x1="0" y1="279" x2="880" y2="279"/>
+            <line x1="88" y1="0" x2="88" y2="310"/><line x1="176" y1="0" x2="176" y2="310"/>
+            <line x1="264" y1="0" x2="264" y2="310"/><line x1="352" y1="0" x2="352" y2="310"/>
+            <line x1="440" y1="0" x2="440" y2="310"/><line x1="528" y1="0" x2="528" y2="310"/>
+            <line x1="616" y1="0" x2="616" y2="310"/><line x1="704" y1="0" x2="704" y2="310"/>
+            <line x1="792" y1="0" x2="792" y2="310"/>
+          </g>
+          <!-- Roads glow -->
+          <g class="road-glow">
+            <path d="M0,155 Q220,140 440,155 Q660,170 880,150"/>
+            <path d="M440,0 Q450,155 440,310"/>
+            <path d="M0,80 Q300,70 600,90 Q740,95 880,85"/>
+            <path d="M0,240 Q200,230 400,245 Q600,260 880,235"/>
+            <path d="M150,0 Q160,100 180,155 Q200,210 190,310"/>
+            <path d="M700,0 Q710,100 720,155 Q730,210 710,310"/>
+          </g>
+          <!-- Roads main -->
+          <g fill="none">
+            <path class="road-main" d="M0,155 Q220,140 440,155 Q660,170 880,150" style="stroke:rgba(0,217,255,0.35)"/>
+            <path class="road-main" d="M440,0 Q450,155 440,310" style="stroke:rgba(0,217,255,0.35)"/>
+            <path class="road" d="M0,80 Q300,70 600,90 Q740,95 880,85"/>
+            <path class="road" d="M0,240 Q200,230 400,245 Q600,260 880,235"/>
+            <path class="road" d="M150,0 Q160,100 180,155 Q200,210 190,310"/>
+            <path class="road" d="M700,0 Q710,100 720,155 Q730,210 710,310"/>
+            <path class="road" d="M0,50 Q440,40 880,55"/>
+            <path class="road" d="M0,200 Q440,190 880,205"/>
+            <path class="road" d="M100,0 L130,310"/>
+            <path class="road" d="M320,0 L340,310"/>
+            <path class="road" d="M560,0 L580,310"/>
+            <path class="road" d="M780,0 L800,310"/>
+            <path class="road" d="M0,120 Q440,115 880,120"/>
+            <path class="road" d="M0,270 Q440,265 880,270"/>
+            <!-- Diagonal arteries -->
+            <path class="road" d="M0,0 Q220,155 440,310" style="stroke:rgba(0,217,255,0.12)"/>
+            <path class="road" d="M880,0 Q660,155 440,310" style="stroke:rgba(0,217,255,0.12)"/>
+            <!-- Network lines -->
+            <path class="network-line" d="M180,80 L330,155" stroke-dasharray="6 10"/>
+            <path class="network-line" d="M330,155 L440,90" stroke-dasharray="6 10"/>
+            <path class="network-line" d="M440,90 L590,200" stroke-dasharray="6 10"/>
+            <path class="network-line" d="M590,200 L720,155" stroke-dasharray="6 10"/>
+          </g>
+
+          <!-- BIN MARKERS -->
+          <!-- Green normal -->
+          <g class="bin-marker" style="color:#00ff88;animation:markerFloat 3s ease-in-out infinite;" filter="url(#markerGlow)">
+            <circle cx="330" cy="155" r="12" fill="rgba(0,255,136,0.15)" stroke="#00ff88" stroke-width="1.5"/>
+            <circle class="ring" cx="330" cy="155" r="18" stroke="#00ff88"/>
+            <text x="330" y="160" text-anchor="middle" font-size="11" fill="#00ff88">🗑</text>
+          </g>
+          <g class="bin-marker" style="color:#00ff88;animation:markerFloat 3.5s ease-in-out infinite 0.5s;" filter="url(#markerGlow)">
+            <circle cx="580" cy="90" r="12" fill="rgba(0,255,136,0.15)" stroke="#00ff88" stroke-width="1.5"/>
+            <circle class="ring" cx="580" cy="90" r="18" stroke="#00ff88"/>
+            <text x="580" y="95" text-anchor="middle" font-size="11" fill="#00ff88">🗑</text>
+          </g>
+          <g class="bin-marker" style="color:#00ff88;animation:markerFloat 2.8s ease-in-out infinite 1s;" filter="url(#markerGlow)">
+            <circle cx="290" cy="290" r="12" fill="rgba(0,255,136,0.15)" stroke="#00ff88" stroke-width="1.5"/>
+            <circle class="ring" cx="290" cy="290" r="18" stroke="#00ff88"/>
+            <text x="290" y="295" text-anchor="middle" font-size="11" fill="#00ff88">🗑</text>
+          </g>
+          <g class="bin-marker" style="color:#00ff88;animation:markerFloat 4s ease-in-out infinite 0.2s;" filter="url(#markerGlow)">
+            <circle cx="795" cy="390" r="12" fill="rgba(0,255,136,0.15)" stroke="#00ff88" stroke-width="1.5"/>
+            <circle class="ring" cx="795" cy="290" r="18" stroke="#00ff88"/>
+            <text x="795" y="295" text-anchor="middle" font-size="11" fill="#00ff88">🗑</text>
+          </g>
+
+          <!-- Orange high fill -->
+          <g class="bin-marker" style="color:#ff9f1c;animation:markerFloat 3.2s ease-in-out infinite 0.8s;" filter="url(#markerGlow)">
+            <circle cx="438" cy="280" r="12" fill="rgba(255,159,28,0.15)" stroke="#ff9f1c" stroke-width="1.5"/>
+            <circle class="ring" cx="438" cy="280" r="18" stroke="#ff9f1c"/>
+            <text x="438" y="285" text-anchor="middle" font-size="11" fill="#ff9f1c">🗑</text>
+          </g>
+          <g class="bin-marker" style="color:#ff9f1c;animation:markerFloat 2.6s ease-in-out infinite 1.2s;" filter="url(#markerGlow)">
+            <circle cx="178" cy="155" r="12" fill="rgba(255,159,28,0.15)" stroke="#ff9f1c" stroke-width="1.5"/>
+            <circle class="ring" cx="178" cy="155" r="18" stroke="#ff9f1c"/>
+            <text x="178" y="160" text-anchor="middle" font-size="11" fill="#ff9f1c">🗑</text>
+          </g>
+          <g class="bin-marker" style="color:#ff9f1c;animation:markerFloat 3.8s ease-in-out infinite 0.4s;" filter="url(#markerGlow)">
+            <circle cx="348" cy="65" r="12" fill="rgba(255,159,28,0.15)" stroke="#ff9f1c" stroke-width="1.5"/>
+            <circle class="ring" cx="348" cy="65" r="18" stroke="#ff9f1c"/>
+            <text x="348" y="70" text-anchor="middle" font-size="11" fill="#ff9f1c">🗑</text>
+          </g>
+
+          <!-- Red overflow -->
+          <g class="bin-marker" style="color:#ff3b5c;animation:markerFloat 2.4s ease-in-out infinite;" filter="url(#markerGlow)">
+            <circle cx="596" cy="340" r="14" fill="rgba(255,59,92,0.2)" stroke="#ff3b5c" stroke-width="2"/>
+            <circle class="ring" cx="596" cy="205" r="20" stroke="#ff3b5c"/>
+            <text x="596" y="210" text-anchor="middle" font-size="13" fill="#ff3b5c">🗑</text>
+          </g>
+          <g class="bin-marker" style="color:#ff3b5c;animation:markerFloat 3s ease-in-out infinite 0.6s;" filter="url(#markerGlow)">
+            <circle cx="750" cy="155" r="14" fill="rgba(255,59,92,0.2)" stroke="#ff3b5c" stroke-width="2"/>
+            <circle class="ring" cx="750" cy="155" r="20" stroke="#ff3b5c"/>
+            <text x="750" y="160" text-anchor="middle" font-size="13" fill="#ff3b5c">🗑</text>
+          </g>
+          <g class="bin-marker" style="color:#ff3b5c;animation:markerFloat 2.9s ease-in-out infinite 1.1s;" filter="url(#markerGlow)">
+            <circle cx="502" cy="340" r="14" fill="rgba(255,59,92,0.2)" stroke="#ff3b5c" stroke-width="2"/>
+            <circle class="ring" cx="502" cy="340" r="20" stroke="#ff3b5c"/>
+            <text x="502" y="345" text-anchor="middle" font-size="13" fill="#ff3b5c">🗑</text>
+          </g>
+
+          <!-- Gray out of order -->
+          <g class="bin-marker" style="color:#8ea3c0;animation:markerFloat 4.5s ease-in-out infinite 1.5s;" filter="url(#markerGlow)">
+            <circle cx="105" cy="250" r="11" fill="rgba(142,163,192,0.1)" stroke="#8ea3c0" stroke-width="1.5"/>
+            <text x="105" y="255" text-anchor="middle" font-size="10" fill="#8ea3c0">🗑</text>
+          </g>
+        </svg>
+
+        <!-- Map controls -->
+        <div class="map-controls">
+          <div class="map-btn"><i class="fas fa-plus"></i></div>
+          <div class="map-btn"><i class="fas fa-minus"></i></div>
+        </div>
+        <div class="map-target"><i class="fas fa-crosshairs"></i></div>
+
+        <!-- Legend -->
+        <div class="map-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#00ff88;box-shadow:0 0 4px #00ff88;"></div>Normal</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#ff9f1c;box-shadow:0 0 4px #ff9f1c;"></div>High Fill</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#ff3b5c;box-shadow:0 0 4px #ff3b5c;"></div>Overflow</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#8ea3c0;"></div>Out of Order</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANALYTICS ROW -->
+    <div class="analytics-row">
+
+      <!-- Bin Fill Status -->
+      <div class="card chart-card fadeup d7">
+        <div class="card-header"><span class="card-title">Bin Fill Status</span></div>
+        <div class="donut-wrap">
+          <div class="donut-svg-wrap">
+            <svg id="donut1" viewBox="0 0 100 100" width="100" height="100">
+              <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="14"/>
+              <!-- green 56.8% = 204.7deg -->
+              <circle id="d1-green" cx="50" cy="50" r="38" fill="none" stroke="#00ff88" stroke-width="14" stroke-dasharray="0 238.76" stroke-linecap="round" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 4px #00ff88);transition:stroke-dasharray 1.5s ease;"/>
+              <circle id="d1-orange" cx="50" cy="50" r="38" fill="none" stroke="#ff9f1c" stroke-width="14" stroke-dasharray="0 238.76" stroke-linecap="round" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 4px #ff9f1c);transition:stroke-dasharray 1.5s ease 0.2s;"/>
+              <circle id="d1-red" cx="50" cy="50" r="38" fill="none" stroke="#ff3b5c" stroke-width="14" stroke-dasharray="0 238.76" stroke-linecap="round" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 4px #ff3b5c);transition:stroke-dasharray 1.5s ease 0.4s;"/>
+              <circle id="d1-gray" cx="50" cy="50" r="38" fill="none" stroke="#8ea3c0" stroke-width="14" stroke-dasharray="0 238.76" stroke-linecap="round" transform="rotate(-90 50 50)" style="transition:stroke-dasharray 1.5s ease 0.6s;"/>
+            </svg>
+            <div class="donut-center">
+              <div class="donut-val">250</div>
+              <div class="donut-lbl">Total Bins</div>
+            </div>
+          </div>
+          <div class="donut-legend">
+            <div class="dl-item"><div class="dl-dot" style="background:#00ff88;box-shadow:0 0 4px #00ff88;"></div><span class="dl-name">Normal</span><span class="dl-pct" style="color:#00ff88;">56.8%</span><span class="dl-val">142</span></div>
+            <div class="dl-item"><div class="dl-dot" style="background:#ff9f1c;box-shadow:0 0 4px #ff9f1c;"></div><span class="dl-name">High Fill</span><span class="dl-pct" style="color:#ff9f1c;">27.2%</span><span class="dl-val">68</span></div>
+            <div class="dl-item"><div class="dl-dot" style="background:#ff3b5c;box-shadow:0 0 4px #ff3b5c;"></div><span class="dl-name">Overflow</span><span class="dl-pct" style="color:#ff3b5c;">9.2%</span><span class="dl-val">23</span></div>
+            <div class="dl-item"><div class="dl-dot" style="background:#8ea3c0;"></div><span class="dl-name">Out of Order</span><span class="dl-pct" style="color:#8ea3c0;">6.8%</span><span class="dl-val">17</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Waste Segregation -->
+      <div class="card chart-card fadeup d7">
+        <div class="card-header"><span class="card-title">Waste Segregation</span><span class="card-subtitle">(Today)</span></div>
+        <div class="donut-wrap">
+          <div class="donut-svg-wrap">
+            <svg id="donut2" viewBox="0 0 100 100" width="100" height="100">
+              <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="14"/>
+              <circle id="d2-green" cx="50" cy="50" r="38" fill="none" stroke="#00ff88" stroke-width="14" stroke-dasharray="0 238.76" stroke-linecap="round" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 4px #00ff88);transition:stroke-dasharray 1.5s ease;"/>
+              <circle id="d2-blue" cx="50" cy="50" r="38" fill="none" stroke="#00d9ff" stroke-width="14" stroke-dasharray="0 238.76" stroke-linecap="round" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 4px #00d9ff);transition:stroke-dasharray 1.5s ease 0.2s;"/>
+              <circle id="d2-red" cx="50" cy="50" r="38" fill="none" stroke="#ff3b5c" stroke-width="14" stroke-dasharray="0 238.76" stroke-linecap="round" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 4px #ff3b5c);transition:stroke-dasharray 1.5s ease 0.4s;"/>
+            </svg>
+            <div class="donut-center">
+              <div class="donut-lbl" style="font-size:8px">Total</div>
+              <div class="donut-val">4.7</div>
+              <div class="donut-lbl">Tons</div>
+            </div>
+          </div>
+          <div class="donut-legend">
+            <div class="dl-item"><div class="dl-dot" style="background:#00ff88;box-shadow:0 0 4px #00ff88;"></div><span class="dl-name">Wet Waste</span><span class="dl-pct" style="color:#00ff88;">2.2T</span></div>
+            <div class="dl-item"><div class="dl-dot" style="background:#00d9ff;box-shadow:0 0 4px #00d9ff;"></div><span class="dl-name">Dry Waste</span><span class="dl-pct" style="color:#00d9ff;">1.8T</span></div>
+            <div class="dl-item"><div class="dl-dot" style="background:#ff3b5c;box-shadow:0 0 4px #ff3b5c;"></div><span class="dl-name">Reject</span><span class="dl-pct" style="color:#ff3b5c;">0.7T</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trend Chart -->
+      <div class="card chart-card fadeup d8">
+        <div class="card-header">
+          <span class="card-title">Trend</span>
+          <span class="card-subtitle">(This Week)</span>
+        </div>
+        <div class="trend-wrap">
+          <svg class="trend-svg" viewBox="0 0 240 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="tg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff3b5c" stop-opacity="0.3"/><stop offset="100%" stop-color="#ff3b5c" stop-opacity="0"/></linearGradient>
+              <linearGradient id="tg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff9f1c" stop-opacity="0.3"/><stop offset="100%" stop-color="#ff9f1c" stop-opacity="0"/></linearGradient>
+              <linearGradient id="tg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00ff88" stop-opacity="0.3"/><stop offset="100%" stop-color="#00ff88" stop-opacity="0"/></linearGradient>
+            </defs>
+            <!-- Grid lines -->
+            <line x1="0" y1="25" x2="240" y2="25" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+            <line x1="0" y1="50" x2="240" y2="50" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+            <line x1="0" y1="75" x2="240" y2="75" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+            <!-- Y labels -->
+            <text x="0" y="25" font-size="7" fill="rgba(142,163,192,0.6)">75</text>
+            <text x="0" y="50" font-size="7" fill="rgba(142,163,192,0.6)">50</text>
+            <text x="0" y="75" font-size="7" fill="rgba(142,163,192,0.6)">25</text>
+            <!-- Overflow line (red) -->
+            <path id="trendRed" d="M15,80 C50,75 65,60 90,50 C110,42 125,48 150,35 C170,25 190,18 225,10" fill="none" stroke="#ff3b5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#markerGlow)" style="stroke-dasharray:500;stroke-dashoffset:500;transition:stroke-dashoffset 2s ease;"/>
+            <!-- High Fill line (orange) -->
+            <path id="trendOrange" d="M15,70 C40,65 65,58 90,60 C115,62 135,55 160,50 C185,45 205,48 225,40" fill="none" stroke="#ff9f1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#markerGlow)" style="stroke-dasharray:500;stroke-dashoffset:500;transition:stroke-dashoffset 2s ease 0.3s;"/>
+            <!-- Normal line (green) -->
+            <path id="trendGreen" d="M15,85 C40,83 65,80 90,82 C115,84 140,86 165,88 C190,90 205,88 225,86" fill="none" stroke="#00ff88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#markerGlow)" style="stroke-dasharray:500;stroke-dashoffset:500;transition:stroke-dashoffset 2s ease 0.6s;"/>
+          </svg>
+          <div class="trend-labels">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+          <div class="trend-legend">
+            <div class="tl-item"><div class="tl-dot" style="background:#ff3b5c;box-shadow:0 0 4px #ff3b5c;"></div>Overflow</div>
+            <div class="tl-item"><div class="tl-dot" style="background:#ff9f1c;box-shadow:0 0 4px #ff9f1c;"></div>High Fill</div>
+            <div class="tl-item"><div class="tl-dot" style="background:#00ff88;box-shadow:0 0 4px #00ff88;"></div>Normal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE VEHICLES -->
+    <div class="card vehicles-section fadeup d8">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="card-title">Live Collection Vehicles</span>
+          <span class="active-badge">Active</span>
+        </div>
+        <span class="view-map-link"><i class="fas fa-map-marker-alt" style="margin-right:4px;"></i>View on Map</span>
+      </div>
+      <div class="vehicles-grid">
+        <div class="vehicle-card">
+          <div class="vehicle-icon-row"><i class="fas fa-truck vehicle-icon"></i><div><div class="vehicle-name">Vehicle 01</div><div class="vehicle-plate">RJ14 GC 4567</div></div></div>
+          <div class="vehicle-loc"><i class="fas fa-map-pin" style="font-size:9px;color:var(--muted);margin-right:3px;"></i>Connaught Place</div>
+          <div class="vehicle-bar-wrap"><div class="vehicle-bar" style="width:0%;background:linear-gradient(90deg,#00ff88,#00d9ff);box-shadow:0 0 8px rgba(0,255,136,0.4);" data-width="66"></div></div>
+          <div class="vehicle-pct">66%</div>
+        </div>
+        <div class="vehicle-card">
+          <div class="vehicle-icon-row"><i class="fas fa-truck vehicle-icon"></i><div><div class="vehicle-name">Vehicle 02</div><div class="vehicle-plate">DL1L AB 1234</div></div></div>
+          <div class="vehicle-loc"><i class="fas fa-map-pin" style="font-size:9px;color:var(--muted);margin-right:3px;"></i>Lajpat Nagar</div>
+          <div class="vehicle-bar-wrap"><div class="vehicle-bar" style="width:0%;background:linear-gradient(90deg,#00ff88,#00d9ff);" data-width="40"></div></div>
+          <div class="vehicle-pct">40%</div>
+        </div>
+        <div class="vehicle-card">
+          <div class="vehicle-icon-row"><i class="fas fa-truck vehicle-icon"></i><div><div class="vehicle-name">Vehicle 03</div><div class="vehicle-plate">DL1M CD 5678</div></div></div>
+          <div class="vehicle-loc"><i class="fas fa-map-pin" style="font-size:9px;color:var(--muted);margin-right:3px;"></i>Karol Bagh</div>
+          <div class="vehicle-bar-wrap"><div class="vehicle-bar" style="width:0%;background:linear-gradient(90deg,#ff9f1c,#ff3b5c);box-shadow:0 0 8px rgba(255,59,92,0.4);" data-width="80"></div></div>
+          <div class="vehicle-pct">80%</div>
+        </div>
+        <div class="vehicle-card">
+          <div class="vehicle-icon-row"><i class="fas fa-truck vehicle-icon"></i><div><div class="vehicle-name">Vehicle 04</div><div class="vehicle-plate">DL1Z EF 9012</div></div></div>
+          <div class="vehicle-loc"><i class="fas fa-map-pin" style="font-size:9px;color:var(--muted);margin-right:3px;"></i>Rajouri Garden</div>
+          <div class="vehicle-bar-wrap"><div class="vehicle-bar" style="width:0%;background:linear-gradient(90deg,#00ff88,#00d9ff);" data-width="30"></div></div>
+          <div class="vehicle-pct">30%</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- RIGHT PANEL -->
+  <aside class="right-panel">
+
+    <!-- Critical Alerts -->
+    <div class="fadeup d1">
+      <div class="card-header" style="margin-bottom:10px;">
+        <span class="card-title" style="color:var(--red);"><i class="fas fa-exclamation-triangle" style="margin-right:6px;"></i>Critical Alerts</span>
+        <span class="alerts-new">8 New</span>
+      </div>
+
+      <div class="alert-card">
+        <div class="alert-thumb" style="background:linear-gradient(135deg,#2a1020,#1a0a15);">🗑️</div>
+        <div class="alert-info">
+          <div class="alert-title">Overflow Detected</div>
+          <div class="alert-bid">Bin ID: SB-1025</div>
+          <div class="alert-loc"><i class="fas fa-map-pin" style="font-size:8px;margin-right:3px;color:var(--muted);"></i>Connaught Place, Delhi</div>
+          <div class="alert-footer">
+            <span class="alert-time">2 min ago</span>
+            <span class="severity high">High</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert-card">
+        <div class="alert-thumb" style="background:linear-gradient(135deg,#1a2010,#0f1a0a);">🗑️</div>
+        <div class="alert-info">
+          <div class="alert-title">Waste Outside Bin</div>
+          <div class="alert-bid">Bin ID: SB-2048</div>
+          <div class="alert-loc"><i class="fas fa-map-pin" style="font-size:8px;margin-right:3px;color:var(--muted);"></i>Lajpat Nagar, Delhi</div>
+          <div class="alert-footer">
+            <span class="alert-time">5 min ago</span>
+            <span class="severity high">High</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert-card">
+        <div class="alert-thumb" style="background:linear-gradient(135deg,#20200a,#15150a);">🗑️</div>
+        <div class="alert-info">
+          <div class="alert-title">Improper Segregation</div>
+          <div class="alert-bid">Bin ID: SB-3099</div>
+          <div class="alert-loc"><i class="fas fa-map-pin" style="font-size:8px;margin-right:3px;color:var(--muted);"></i>Karol Bagh, Delhi</div>
+          <div class="alert-footer">
+            <span class="alert-time">10 min ago</span>
+            <span class="severity medium">Medium</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert-card">
+        <div class="alert-thumb" style="background:linear-gradient(135deg,#101820,#0a1218);">🗑️</div>
+        <div class="alert-info">
+          <div class="alert-title">Foul Odour Detected</div>
+          <div class="alert-bid">Bin ID: SB-1102</div>
+          <div class="alert-loc"><i class="fas fa-map-pin" style="font-size:8px;margin-right:3px;color:var(--muted);"></i>Rajouri Garden, Delhi</div>
+          <div class="alert-footer">
+            <span class="alert-time">15 min ago</span>
+            <span class="severity medium">Medium</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collection Priority Table -->
+    <div class="card priority-card fadeup d3">
+      <div class="card-header">
+        <span class="card-title">Collection Priority</span>
+        <span class="view-all">View All <i class="fas fa-chevron-right"></i></span>
+      </div>
+      <table class="priority-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Bin ID</th>
+            <th>Location</th>
+            <th>Issue</th>
+            <th>Fill%</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rank">1</td>
+            <td class="bid-link">SB-1025</td>
+            <td style="font-size:10px;color:var(--muted);">Connaught Pl</td>
+            <td class="issue overflow">Overflow</td>
+            <td class="fill-pct" style="color:var(--red);">95%</td>
+          </tr>
+          <tr>
+            <td class="rank">2</td>
+            <td class="bid-link">SB-3099</td>
+            <td style="font-size:10px;color:var(--muted);">Karol Bagh</td>
+            <td class="issue highfill">High Fill</td>
+            <td class="fill-pct" style="color:var(--orange);">82%</td>
+          </tr>
+          <tr>
+            <td class="rank">3</td>
+            <td class="bid-link">SB-2048</td>
+            <td style="font-size:10px;color:var(--muted);">Lajpat Nagar</td>
+            <td class="issue highfill">High Fill</td>
+            <td class="fill-pct" style="color:var(--orange);">78%</td>
+          </tr>
+          <tr>
+            <td class="rank">4</td>
+            <td class="bid-link">SB-1102</td>
+            <td style="font-size:10px;color:var(--muted);">Rajouri Garden</td>
+            <td class="issue odour">Odour</td>
+            <td class="fill-pct">65%</td>
+          </tr>
+          <tr>
+            <td class="rank">5</td>
+            <td class="bid-link">SB-4055</td>
+            <td style="font-size:10px;color:var(--muted);">Janakpuri</td>
+            <td class="issue highfill">High Fill</td>
+            <td class="fill-pct" style="color:var(--orange);">60%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- AI Insights -->
+    <div class="ai-panel fadeup d5">
+      <div class="ai-panel-header">
+        <i class="fas fa-brain ai-panel-icon"></i>
+        <span class="card-title" style="color:var(--green);">AI Insights</span>
+      </div>
+      <div class="ai-insights-content">
+        <div class="ai-brain-big"><i class="fas fa-brain"></i></div>
+        <div class="ai-texts">
+          <div class="ai-text-item">Current hotspot in Connaught Place</div>
+          <div class="ai-text-item">Overflow probability high in 3 areas</div>
+          <div class="ai-text-item">Increase collection frequency by 20%</div>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- ===== EXTRA PAGES ===== -->
+<div id="page-livebins" class="smartbin-page" style="display:none;margin-left:var(--sidebar-w);margin-top:var(--header-h);padding:24px;">
+  <div style="margin-bottom:20px;">
+    <h1 style="font-size:22px;font-weight:800;color:var(--white);">🗑️ Live Bins</h1>
+    <p style="color:var(--muted);font-size:13px;">Real-time status of all 250 smart bins across the city</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;">
+    <!-- Sample bin cards -->
+    <script>
+      (function(){
+        const statuses=[{label:'Normal',color:'var(--green)',pct:72},{label:'High Fill',color:'var(--orange)',pct:85},{label:'Overflow',color:'var(--red)',pct:97},{label:'Out of Order',color:'var(--muted)',pct:0}];
+        const areas=['Connaught Place','Lajpat Nagar','Saket','Dwarka','Rohini','Karol Bagh','Janakpuri','Pitampura','Mayur Vihar','Vasant Kunj','Hauz Khas','Greater Kailash'];
+        let html='';
+        for(let i=1;i<=24;i++){
+          const s=statuses[i%4];
+          const area=areas[i%areas.length];
+          html+=`<div style="background:var(--panel-glass);border:1px solid var(--border);border-radius:10px;padding:14px;transition:.2s;" onmouseover="this.style.borderColor='${s.color}'" onmouseout="this.style.borderColor='var(--border)'">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span style="font-size:13px;font-weight:700;color:var(--white);">BIN-${String(i).padStart(3,'0')}</span>
+              <span style="font-size:10px;padding:2px 8px;border-radius:10px;background:${s.color}22;color:${s.color};border:1px solid ${s.color}44;">${s.label}</span>
+            </div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:10px;"><i class="fas fa-map-marker-alt" style="margin-right:4px;color:var(--cyan);"></i>${area}</div>
+            <div style="height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-bottom:4px;">
+              <div style="height:100%;width:${s.pct}%;background:${s.color};border-radius:2px;transition:width 1s;"></div>
+            </div>
+            <div style="font-size:10px;color:${s.color};font-weight:700;text-align:right;">${s.pct}% Full</div>
+          </div>`;
+        }
+        document.write(html);
+      })();
+    </script>
+  </div>
+</div>
+
+<div id="page-map" class="smartbin-page" style="display:none;margin-left:var(--sidebar-w);margin-top:var(--header-h);padding:24px;">
+  <div style="margin-bottom:20px;">
+    <h1 style="font-size:22px;font-weight:800;color:var(--white);">🗺️ Map View</h1>
+    <p style="color:var(--muted);font-size:13px;">Full city bin network map</p>
+  </div>
+  <div style="background:var(--panel-glass);border:1px solid var(--border);border-radius:12px;padding:16px;height:500px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;">
+    <i class="fas fa-map-marked-alt" style="font-size:48px;color:var(--cyan);opacity:.4;"></i>
+    <span style="color:var(--muted);font-size:14px;">Full interactive map — integrate Leaflet.js / Google Maps here</span>
+  </div>
+</div>
+
+<div id="page-alerts" class="smartbin-page" style="display:none;margin-left:var(--sidebar-w);margin-top:var(--header-h);padding:24px;">
+  <div style="margin-bottom:20px;">
+    <h1 style="font-size:22px;font-weight:800;color:var(--white);">🚨 Alerts</h1>
+    <p style="color:var(--muted);font-size:13px;">Active system alerts and overflow warnings</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px;">
+    <script>
+      (function(){
+        const alerts=[
+          {title:'Overflow Detected',loc:'Connaught Place - BIN-007',time:'2 min ago',sev:'Critical',color:'var(--red)',icon:'fa-exclamation-circle'},
+          {title:'High Fill Level (92%)',loc:'Lajpat Nagar - BIN-023',time:'8 min ago',sev:'High',color:'var(--orange)',icon:'fa-exclamation-triangle'},
+          {title:'Sensor Malfunction',loc:'Saket - BIN-041',time:'15 min ago',sev:'Medium',color:'var(--orange)',icon:'fa-wrench'},
+          {title:'Overflow Detected',loc:'Rohini - BIN-058',time:'22 min ago',sev:'Critical',color:'var(--red)',icon:'fa-exclamation-circle'},
+          {title:'Collection Overdue',loc:'Dwarka - BIN-015',time:'1 hr ago',sev:'High',color:'var(--orange)',icon:'fa-clock'},
+          {title:'Battery Low (12%)',loc:'Janakpuri - BIN-033',time:'2 hr ago',sev:'Low',color:'var(--muted)',icon:'fa-battery-quarter'},
+          {title:'High Fill Level (89%)',loc:'Karol Bagh - BIN-019',time:'3 hr ago',sev:'High',color:'var(--orange)',icon:'fa-exclamation-triangle'},
+          {title:'Network Timeout',loc:'Mayur Vihar - BIN-066',time:'4 hr ago',sev:'Medium',color:'var(--cyan)',icon:'fa-wifi'},
+        ];
+        let html='';
+        alerts.forEach(a=>{
+          html+=`<div style="background:var(--panel-glass);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;align-items:center;gap:14px;transition:.2s;cursor:pointer;" onmouseover="this.style.borderColor='${a.color}'" onmouseout="this.style.borderColor='var(--border)'">
+            <div style="width:40px;height:40px;border-radius:10px;background:${a.color}22;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;color:${a.color};"><i class="fas ${a.icon}"></i></div>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:700;color:var(--white);">${a.title}</div>
+              <div style="font-size:11px;color:var(--muted);"><i class="fas fa-map-marker-alt" style="margin-right:4px;"></i>${a.loc}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:10px;padding:3px 10px;border-radius:10px;background:${a.color}22;color:${a.color};border:1px solid ${a.color}44;font-weight:700;margin-bottom:4px;">${a.sev}</div>
+              <div style="font-size:10px;color:rgba(142,163,192,.6);">${a.time}</div>
+            </div>
+          </div>`;
+        });
+        document.write(html);
+      })();
+    </script>
+  </div>
+</div>
+
+<div id="page-analytics" class="smartbin-page" style="display:none;margin-left:var(--sidebar-w);margin-top:var(--header-h);padding:24px;">
+  <div style="margin-bottom:20px;">
+    <h1 style="font-size:22px;font-weight:800;color:var(--white);">📊 Analytics</h1>
+    <p style="color:var(--muted);font-size:13px;">Collection trends, fill patterns & AI predictions</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;">
+    <div style="background:var(--panel-glass);border:1px solid rgba(0,255,136,0.2);border-radius:12px;padding:16px;text-align:center;">
+      <div style="font-size:32px;font-weight:800;color:var(--green);">94.2%</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">Collection Efficiency</div>
+    </div>
+    <div style="background:var(--panel-glass);border:1px solid rgba(0,217,255,0.2);border-radius:12px;padding:16px;text-align:center;">
+      <div style="font-size:32px;font-weight:800;color:var(--cyan);">1,248</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">Collections This Week</div>
+    </div>
+    <div style="background:var(--panel-glass);border:1px solid rgba(255,159,28,0.2);border-radius:12px;padding:16px;text-align:center;">
+      <div style="font-size:32px;font-weight:800;color:var(--orange);">12.8T</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">Waste Collected (kg)</div>
+    </div>
+  </div>
+  <div style="background:var(--panel-glass);border:1px solid var(--border);border-radius:12px;padding:16px;height:300px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;">
+    <i class="fas fa-chart-line" style="font-size:40px;color:var(--cyan);opacity:.4;"></i>
+    <span style="color:var(--muted);font-size:13px;">Detailed charts — integrate Chart.js here</span>
+  </div>
+</div>
+
+<div id="page-reports" class="smartbin-page" style="display:none;margin-left:var(--sidebar-w);margin-top:var(--header-h);padding:24px;">
+  <div style="margin-bottom:20px;">
+    <h1 style="font-size:22px;font-weight:800;color:var(--white);">📄 Reports</h1>
+    <p style="color:var(--muted);font-size:13px;">Generated reports and downloadable summaries</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px;">
+    <script>
+      (function(){
+        const reports=[
+          {name:'Weekly Collection Report',date:'May 12, 2025',size:'2.4 MB',type:'PDF',color:'var(--red)'},
+          {name:'Monthly Overflow Analysis',date:'May 1, 2025',size:'1.8 MB',type:'PDF',color:'var(--red)'},
+          {name:'AI Predictions Summary Q1',date:'Apr 30, 2025',size:'3.1 MB',type:'XLSX',color:'var(--green)'},
+          {name:'Bin Maintenance Log',date:'Apr 28, 2025',size:'980 KB',type:'CSV',color:'var(--cyan)'},
+          {name:'Citizen Complaint Report',date:'Apr 20, 2025',size:'1.2 MB',type:'PDF',color:'var(--red)'},
+        ];
+        let html='';
+        reports.forEach(r=>{
+          html+=`<div style="background:var(--panel-glass);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:.2s;" onmouseover="this.style.borderColor='var(--green)'" onmouseout="this.style.borderColor='var(--border)'">
+            <div style="width:40px;height:40px;border-radius:8px;background:${r.color}22;display:flex;align-items:center;justify-content:center;font-size:18px;color:${r.color};flex-shrink:0;"><i class="fas fa-file"></i></div>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:600;color:var(--white);">${r.name}</div>
+              <div style="font-size:11px;color:var(--muted);">${r.date} · ${r.size}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-size:10px;padding:2px 8px;border-radius:6px;background:${r.color}22;color:${r.color};font-weight:700;">${r.type}</span>
+              <i class="fas fa-download" style="color:var(--cyan);font-size:14px;"></i>
+            </div>
+          </div>`;
+        });
+        document.write(html);
+      })();
+    </script>
+  </div>
+</div>
+
+<div id="page-collection" class="smartbin-page" style="display:none;margin-left:var(--sidebar-w);margin-top:var(--header-h);padding:24px;">
+  <div style="margin-bottom:20px;">
+    <h1 style="font-size:22px;font-weight:800;color:var(--white);">🚛 Collection</h1>
+    <p style="color:var(--muted);font-size:13px;">Active vehicles and route management</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;">
+    <script>
+      (function(){
+        const vehicles=[
+          {id:'TK-001',plate:'DL 4C 2201',area:'Connaught Place',status:'En Route',color:'var(--green)',pct:42},
+          {id:'TK-002',plate:'DL 4C 3302',area:'Lajpat Nagar',status:'Collecting',color:'var(--cyan)',pct:65},
+          {id:'TK-003',plate:'DL 4C 4403',area:'Saket',status:'En Route',color:'var(--green)',pct:28},
+          {id:'TK-004',plate:'DL 4C 5504',area:'Dwarka',status:'Full - Returning',color:'var(--orange)',pct:91},
+          {id:'TK-005',plate:'DL 4C 6605',area:'Rohini',status:'Collecting',color:'var(--cyan)',pct:55},
+          {id:'TK-006',plate:'DL 4C 7706',area:'Pitampura',status:'Standby',color:'var(--muted)',pct:0},
+        ];
+        let html='';
+        vehicles.forEach(v=>{
+          html+=`<div style="background:var(--panel-glass);border:1px solid var(--border);border-radius:12px;padding:16px;transition:.2s;" onmouseover="this.style.borderColor='${v.color}'" onmouseout="this.style.borderColor='var(--border)'">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+              <i class="fas fa-truck" style="font-size:22px;color:${v.color};"></i>
+              <div>
+                <div style="font-size:13px;font-weight:700;color:var(--white);">Vehicle ${v.id}</div>
+                <div style="font-size:10px;color:var(--muted);">${v.plate}</div>
+              </div>
+            </div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:8px;"><i class="fas fa-location-arrow" style="margin-right:4px;color:var(--cyan);"></i>${v.area}</div>
+            <div style="font-size:10px;padding:3px 10px;border-radius:10px;background:${v.color}22;color:${v.color};border:1px solid ${v.color}44;display:inline-block;margin-bottom:10px;font-weight:600;">${v.status}</div>
+            <div style="height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-bottom:4px;">
+              <div style="height:100%;width:${v.pct}%;background:${v.color};border-radius:2px;"></div>
+            </div>
+            <div style="font-size:10px;color:var(--muted);text-align:right;">${v.pct}% Load</div>
+          </div>`;
+        });
+        document.write(html);
+      })();
+    </script>
+  </div>
+</div>
+
+<div id="page-hotspots" class="smartbin-page" style="display:none;margin-left:var(--sidebar-w);margin-top:var(--header-h);padding:24px;">
+  <div style="margin-bottom:20px;">
+    <h1 style="font-size:22px;font-weight:800;color:var(--white);">🔥 Hotspots</h1>
+    <p style="color:var(--muted);font-size:13px;">High-frequency overflow zones — needs immediate attention</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px;">
+    <script>
+      (function(){
+        const spots=[
+          {rank:1,area:'Connaught Place',zone:'Inner Circle',score:96,overflows:14,bins:12},
+          {rank:2,area:'Karol Bagh',zone:'Main Market',score:88,overflows:11,bins:8},
+          {rank:3,area:'Lajpat Nagar',zone:'Central Market',score:81,overflows:9,bins:10},
+          {rank:4,area:'Sarojini Nagar',zone:'Market Area',score:74,overflows:7,bins:6},
+          {rank:5,area:'Rohini',zone:'Sector 3',score:66,overflows:5,bins:9},
+        ];
+        let html='';
+        spots.forEach(s=>{
+          const color=s.score>85?'var(--red)':s.score>70?'var(--orange)':'var(--green)';
+          html+=`<div style="background:var(--panel-glass);border:1px solid var(--border);border-radius:10px;padding:16px;display:flex;align-items:center;gap:16px;transition:.2s;" onmouseover="this.style.borderColor='${color}'" onmouseout="this.style.borderColor='var(--border)'">
+            <div style="width:42px;height:42px;border-radius:50%;background:${color}22;border:2px solid ${color};display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:${color};flex-shrink:0;">#${s.rank}</div>
+            <div style="flex:1;">
+              <div style="font-size:14px;font-weight:700;color:var(--white);">${s.area}</div>
+              <div style="font-size:11px;color:var(--muted);">${s.zone} · ${s.bins} bins monitored</div>
+              <div style="height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-top:8px;">
+                <div style="height:100%;width:${s.score}%;background:${color};border-radius:2px;"></div>
+              </div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <div style="font-size:22px;font-weight:800;color:${color};">${s.score}</div>
+              <div style="font-size:10px;color:var(--muted);">Risk Score</div>
+              <div style="font-size:11px;color:var(--red);margin-top:4px;"><i class="fas fa-exclamation-circle"></i> ${s.overflows} overflows</div>
+            </div>
+          </div>`;
+        });
+        document.write(html);
+      })();
+    </script>
+  </div>
+</div>
+
+<div id="page-citizens" class="smartbin-page" style="display:none;margin-left:var(--sidebar-w);margin-top:var(--header-h);padding:24px;">
+  <div style="margin-bottom:20px;">
+    <h1 style="font-size:22px;font-weight:800;color:var(--white);">👥 Citizens</h1>
+    <p style="color:var(--muted);font-size:13px;">Citizen complaints and community feedback</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;">
+    <div style="background:var(--panel-glass);border:1px solid rgba(255,59,92,.2);border-radius:12px;padding:14px;text-align:center;"><div style="font-size:28px;font-weight:800;color:var(--red);">14</div><div style="font-size:11px;color:var(--muted);">Open</div></div>
+    <div style="background:var(--panel-glass);border:1px solid rgba(255,159,28,.2);border-radius:12px;padding:14px;text-align:center;"><div style="font-size:28px;font-weight:800;color:var(--orange);">9</div><div style="font-size:11px;color:var(--muted);">In Progress</div></div>
+    <div style="background:var(--panel-glass);border:1px solid rgba(0,255,136,.2);border-radius:12px;padding:14px;text-align:center;"><div style="font-size:28px;font-weight:800;color:var(--green);">67</div><div style="font-size:11px;color:var(--muted);">Resolved</div></div>
+    <div style="background:var(--panel-glass);border:1px solid rgba(0,217,255,.2);border-radius:12px;padding:14px;text-align:center;"><div style="font-size:28px;font-weight:800;color:var(--cyan);">4.2★</div><div style="font-size:11px;color:var(--muted);">Rating</div></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px;">
+    <script>
+      (function(){
+        const complaints=[
+          {name:'Ravi Sharma',area:'Connaught Place',issue:'Bin overflowing for 2 days',status:'Open',color:'var(--red)',time:'1 hr ago'},
+          {name:'Priya Gupta',area:'Lajpat Nagar',issue:'Foul smell near bin #023',status:'In Progress',color:'var(--orange)',time:'3 hr ago'},
+          {name:'Amit Kumar',area:'Saket',issue:'Bin lid broken',status:'In Progress',color:'var(--orange)',time:'5 hr ago'},
+          {name:'Sunita Verma',area:'Dwarka',issue:'Collection missed today',status:'Open',color:'var(--red)',time:'6 hr ago'},
+          {name:'Rajesh Singh',area:'Rohini',issue:'Bin location needs change',status:'Resolved',color:'var(--green)',time:'1 day ago'},
+        ];
+        let html='';
+        complaints.forEach(c=>{
+          html+=`<div style="background:var(--panel-glass);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;align-items:center;gap:14px;transition:.2s;" onmouseover="this.style.borderColor='${c.color}'" onmouseout="this.style.borderColor='var(--border)'">
+            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#050816;flex-shrink:0;">${c.name[0]}</div>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:600;color:var(--white);">${c.name}</div>
+              <div style="font-size:11px;color:var(--muted);">${c.area} · ${c.issue}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:10px;padding:2px 8px;border-radius:10px;background:${c.color}22;color:${c.color};border:1px solid ${c.color}44;font-weight:700;">${c.status}</div>
+              <div style="font-size:10px;color:rgba(142,163,192,.5);margin-top:4px;">${c.time}</div>
+            </div>
+          </div>`;
+        });
+        document.write(html);
+      })();
+    </script>
+  </div>
+</div>
+
+<div id="page-settings" class="smartbin-page" style="display:none;margin-left:var(--sidebar-w);margin-top:var(--header-h);padding:24px;">
+  <div style="margin-bottom:20px;">
+    <h1 style="font-size:22px;font-weight:800;color:var(--white);">⚙️ Settings</h1>
+    <p style="color:var(--muted);font-size:13px;">System configuration and preferences</p>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+    <div style="background:var(--panel-glass);border:1px solid var(--border);border-radius:12px;padding:16px;">
+      <div style="font-size:13px;font-weight:700;color:var(--cyan);margin-bottom:14px;"><i class="fas fa-palette" style="margin-right:6px;"></i>Appearance</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+        <div><div style="font-size:12px;color:var(--white);">Dark Mode</div><div style="font-size:10px;color:var(--muted);">Toggle theme</div></div>
+        <label style="position:relative;display:inline-block;width:40px;height:22px;"><input type="checkbox" checked style="opacity:0;width:0;height:0;"><span onclick="this.style.background=this.style.background=='var(--green)'?'rgba(255,255,255,0.15)':'var(--green)'" style="position:absolute;cursor:pointer;inset:0;background:var(--green);border-radius:11px;transition:.3s;"></span></label>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;">
+        <div><div style="font-size:12px;color:var(--white);">Neon Effects</div><div style="font-size:10px;color:var(--muted);">Glow animations</div></div>
+        <label style="position:relative;display:inline-block;width:40px;height:22px;"><input type="checkbox" checked style="opacity:0;width:0;height:0;"><span onclick="this.style.background=this.style.background=='var(--green)'?'rgba(255,255,255,0.15)':'var(--green)'" style="position:absolute;cursor:pointer;inset:0;background:var(--green);border-radius:11px;transition:.3s;"></span></label>
+      </div>
+    </div>
+    <div style="background:var(--panel-glass);border:1px solid var(--border);border-radius:12px;padding:16px;">
+      <div style="font-size:13px;font-weight:700;color:var(--cyan);margin-bottom:14px;"><i class="fas fa-bell" style="margin-right:6px;"></i>Notifications</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+        <div><div style="font-size:12px;color:var(--white);">Overflow Alerts</div><div style="font-size:10px;color:var(--muted);">Bin overflow notifications</div></div>
+        <label style="position:relative;display:inline-block;width:40px;height:22px;"><input type="checkbox" checked style="opacity:0;width:0;height:0;"><span onclick="this.style.background=this.style.background=='var(--green)'?'rgba(255,255,255,0.15)':'var(--green)'" style="position:absolute;cursor:pointer;inset:0;background:var(--green);border-radius:11px;transition:.3s;"></span></label>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;">
+        <div><div style="font-size:12px;color:var(--white);">AI Insights</div><div style="font-size:10px;color:var(--muted);">Prediction alerts</div></div>
+        <label style="position:relative;display:inline-block;width:40px;height:22px;"><input type="checkbox" checked style="opacity:0;width:0;height:0;"><span onclick="this.style.background=this.style.background=='rgba(255,255,255,0.15)'?'var(--green)':'rgba(255,255,255,0.15)'" style="position:absolute;cursor:pointer;inset:0;background:rgba(255,255,255,0.15);border-radius:11px;transition:.3s;"></span></label>
+      </div>
+    </div>
+    <div style="background:var(--panel-glass);border:1px solid var(--border);border-radius:12px;padding:16px;">
+      <div style="font-size:13px;font-weight:700;color:var(--cyan);margin-bottom:14px;"><i class="fas fa-robot" style="margin-right:6px;"></i>AI Configuration</div>
+      <div style="margin-bottom:12px;"><div style="font-size:12px;color:var(--white);margin-bottom:6px;">AI Sensitivity <span id="sens-val" style="color:var(--green);font-weight:700;">72%</span></div>
+        <input type="range" min="1" max="100" value="72" oninput="document.getElementById('sens-val').textContent=this.value+'%'" style="width:100%;accent-color:var(--green);cursor:pointer;"></div>
+      <div><div style="font-size:12px;color:var(--white);margin-bottom:6px;">Alert Threshold <span id="thresh-val" style="color:var(--orange);font-weight:700;">80%</span></div>
+        <input type="range" min="50" max="95" value="80" oninput="document.getElementById('thresh-val').textContent=this.value+'%'" style="width:100%;accent-color:var(--orange);cursor:pointer;"></div>
+    </div>
+    <div style="background:var(--panel-glass);border:1px solid var(--border);border-radius:12px;padding:16px;">
+      <div style="font-size:13px;font-weight:700;color:var(--cyan);margin-bottom:14px;"><i class="fas fa-server" style="margin-right:6px;"></i>System Health</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px;"><span>CPU</span><span style="color:var(--green);">34%</span></div><div style="height:4px;background:rgba(255,255,255,0.08);border-radius:2px;"><div style="height:100%;width:34%;background:var(--green);border-radius:2px;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px;"><span>Memory</span><span style="color:var(--orange);">67%</span></div><div style="height:4px;background:rgba(255,255,255,0.08);border-radius:2px;"><div style="height:100%;width:67%;background:var(--orange);border-radius:2px;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px;"><span>Network</span><span style="color:var(--cyan);">23%</span></div><div style="height:4px;background:rgba(255,255,255,0.08);border-radius:2px;"><div style="height:100%;width:23%;background:var(--cyan);border-radius:2px;"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+ <script src="./js/main.js"></script>
+</body>
+</html>
